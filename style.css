@@ -108,7 +108,7 @@ body {
 .node text { pointer-events: none; }
 
 .edge { cursor: pointer; }
-.edge .hit { stroke: transparent; stroke-width: 14; }
+.edge .hit { stroke: transparent; stroke-width: 16; fill: none; }
 .edge .line { stroke: #4b5563; stroke-width: 2; fill: none; }
 .edge.selected .line { stroke: #e2a03f; stroke-width: 3; }
 .edge text {
