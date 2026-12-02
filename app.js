@@ -182,6 +182,15 @@ function persist() {
   localStorage.setItem('c4-studio', JSON.stringify({ nodes, edges, counter }));
 }
 
+function loadData(data) {
+  nodes = data.nodes || [];
+  edges = data.edges || [];
+  counter = nodes.reduce((m, n) => Math.max(m, Number(String(n.id).replace(/\D/g, '')) || 0), 0) + 1;
+  persist();
+  clearSelection();
+  render();
+}
+
 function restore() {
   try {
     const raw = localStorage.getItem('c4-studio');
@@ -300,12 +309,7 @@ document.getElementById('btn-load').addEventListener('click', () => {
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        const data = JSON.parse(reader.result);
-        nodes = data.nodes || [];
-        edges = data.edges || [];
-        counter = nodes.reduce((m, n) => Math.max(m, Number(String(n.id).replace(/\D/g, '')) || 0), 0) + 1;
-        persist();
-        render();
+        loadData(JSON.parse(reader.result));
       } catch {
         alert('Could not parse that file as a diagram.');
       }
@@ -313,6 +317,12 @@ document.getElementById('btn-load').addEventListener('click', () => {
     reader.readAsText(file);
   };
   input.click();
+});
+
+document.getElementById('btn-sample').addEventListener('click', () => {
+  const sample = window.C4_SAMPLES && window.C4_SAMPLES['xclone-c2'];
+  if (!sample) { alert('No sample available.'); return; }
+  loadData(sample.data);
 });
 
 document.getElementById('btn-svg').addEventListener('click', () => {
