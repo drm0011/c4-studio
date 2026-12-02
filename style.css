@@ -111,6 +111,13 @@ body {
 .edge .hit { stroke: transparent; stroke-width: 14; }
 .edge .line { stroke: #4b5563; stroke-width: 2; fill: none; }
 .edge.selected .line { stroke: #e2a03f; stroke-width: 3; }
-.edge text { pointer-events: none; font-size: 12px; fill: #374151; }
+.edge text {
+  pointer-events: none;
+  font-size: 12px;
+  fill: #374151;
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 3px;
+}
 
 .link-source rect { stroke: #16a34a; stroke-width: 4; }

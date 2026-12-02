@@ -6,8 +6,8 @@ const svg = document.getElementById('canvas');
 const TYPES = {
   person:    { label: 'Person',          w: 150, h: 90,  fill: '#08427b', text: '#ffffff' },
   system:    { label: 'Software System', w: 220, h: 110, fill: '#1168bd', text: '#ffffff' },
-  container: { label: 'Container',       w: 220, h: 110, fill: '#438dd5', text: '#ffffff' },
-  component: { label: 'Component',       w: 220, h: 110, fill: '#85bbf0', text: '#1f2937' },
+  container: { label: 'Container',       w: 220, h: 110, fill: '#dcecf8', text: '#1f2937', stroke: '#438dd5' },
+  component: { label: 'Component',       w: 220, h: 110, fill: '#eef5fc', text: '#1f2937', stroke: '#85bbf0' },
 };
 
 let nodes = [];
@@ -35,20 +35,23 @@ function wrapText(text, maxChars) {
 }
 
 function connectPoints(a, b) {
-  const acx = a.x + a.w / 2;
-  const acy = a.y + a.h / 2;
-  const bcx = b.x + b.w / 2;
-  const bcy = b.y + b.h / 2;
+  const ta = TYPES[a.type];
+  const tb = TYPES[b.type];
+  const aw = ta.w, ah = ta.h, bw = tb.w, bh = tb.h;
+  const acx = a.x + aw / 2;
+  const acy = a.y + ah / 2;
+  const bcx = b.x + bw / 2;
+  const bcy = b.y + bh / 2;
   const dx = bcx - acx;
   const dy = bcy - acy;
   if (Math.abs(dx) >= Math.abs(dy)) {
     return dx >= 0
-      ? [a.x + a.w, acy, b.x, bcy]
-      : [a.x, acy, b.x + b.w, bcy];
+      ? [a.x + aw, acy, b.x, bcy]
+      : [a.x, acy, b.x + bw, bcy];
   }
   return dy >= 0
-    ? [acx, a.y + a.h, bcx, b.y]
-    : [acx, a.y, bcx, b.y + b.h];
+    ? [acx, a.y + ah, bcx, b.y]
+    : [acx, a.y, bcx, b.y + bh];
 }
 
 function render() {
@@ -78,9 +81,12 @@ function render() {
     g.appendChild(el('line', { class: 'line', x1, y1, x2, y2, 'marker-end': 'url(#arrow)' }));
     if (edge.label) {
       const tx = (x1 + x2) / 2;
-      const ty = (y1 + y2) / 2 - 6;
-      g.appendChild(el('text', { x: tx, y: ty, 'text-anchor': 'middle' }))
-        .textContent = edge.label;
+      const ty = (y1 + y2) / 2 - 8;
+      const lines = wrapText(edge.label, 46);
+      lines.forEach((line, i) => {
+        g.appendChild(el('text', { x: tx, y: ty + (i * 14), 'text-anchor': 'middle' }))
+          .textContent = line;
+      });
     }
     g.addEventListener('click', (e) => { e.stopPropagation(); select('edge', edge.id); });
     g.addEventListener('dblclick', (e) => {
@@ -101,7 +107,10 @@ function render() {
         + (linkSourceId === node.id ? ' link-source' : ''),
       'data-id': node.id,
     });
-    g.appendChild(el('rect', { x: node.x, y: node.y, width: t.w, height: t.h, rx: 10, fill: t.fill }));
+    g.appendChild(el('rect', {
+      x: node.x, y: node.y, width: t.w, height: t.h, rx: 10, fill: t.fill,
+      stroke: t.stroke || 'none', 'stroke-width': t.stroke ? 3 : 0,
+    }));
 
     const typeText = el('text', { x: node.x + t.w / 2, y: node.y + 16, 'text-anchor': 'middle', 'font-size': 10, fill: t.text, opacity: 0.8 });
     typeText.textContent = t.label.toUpperCase();

@@ -5,18 +5,18 @@ window.C4_SAMPLES = {
     name: 'X-Clone — C2 containers (NFR-annotated)',
     data: {
       nodes: [
-        { id: 'n1', type: 'person', label: 'User', desc: 'Posts tweets, follows people, reads their timeline', x: 40, y: 280 },
-        { id: 'n2', type: 'person', label: 'Developer', desc: 'Me — ships vertical slices through CI', x: 40, y: 760 },
-        { id: 'n3', type: 'container', label: 'Frontend SPA', desc: 'React + Vite + TypeScript', x: 300, y: 280 },
-        { id: 'n4', type: 'container', label: 'Identity API', desc: 'accounts, JWT (SEC-1), UserDeleted (SEC-2)', x: 620, y: 90 },
-        { id: 'n5', type: 'container', label: 'Post API', desc: 'posts + transactional outbox (PERF-1, TRACE-1)', x: 620, y: 310 },
-        { id: 'n6', type: 'container', label: 'Follow API', desc: 'social graph, idempotent (DATA-1)', x: 620, y: 530 },
-        { id: 'n7', type: 'container', label: 'Timeline API', desc: 'materialized feeds via fan-out (PERF-2/3)', x: 620, y: 750 },
-        { id: 'n8', type: 'container', label: 'RabbitMQ', desc: 'topic exchange xclone.events (DATA-1, AVAIL-1)', x: 950, y: 300 },
-        { id: 'n9', type: 'container', label: 'PostgreSQL', desc: 'one database per service — ACID, outbox (TRACE-1, SEC-2)', x: 950, y: 640 },
-        { id: 'n10', type: 'system', label: 'GitHub Actions', desc: 'per-service pipelines, scanning gates, deploy-smoke', x: 300, y: 760 },
-        { id: 'n11', type: 'system', label: 'GHCR', desc: 'container registry for scanned images', x: 950, y: 40 },
-        { id: 'n12', type: 'system', label: 'k3s cluster', desc: 'pods, probes, self-healing (AVAIL-2)', x: 1300, y: 480 }
+        { id: 'n1', type: 'person', label: 'User', desc: 'Posts tweets, follows people, reads their timeline', x: 60, y: 330 },
+        { id: 'n2', type: 'person', label: 'Developer', desc: 'Me — ships vertical slices through CI', x: 60, y: 620 },
+        { id: 'n3', type: 'container', label: 'Frontend SPA', desc: 'React + Vite + TypeScript', x: 280, y: 300 },
+        { id: 'n4', type: 'container', label: 'Identity API', desc: 'accounts, JWT (SEC-1), UserDeleted (SEC-2)', x: 560, y: 80 },
+        { id: 'n5', type: 'container', label: 'Post API', desc: 'posts + transactional outbox (PERF-1, TRACE-1)', x: 560, y: 260 },
+        { id: 'n6', type: 'container', label: 'Follow API', desc: 'social graph, idempotent (DATA-1)', x: 560, y: 440 },
+        { id: 'n7', type: 'container', label: 'Timeline API', desc: 'materialized feeds via fan-out (PERF-2/3)', x: 560, y: 620 },
+        { id: 'n8', type: 'container', label: 'RabbitMQ', desc: 'topic exchange xclone.events (DATA-1, AVAIL-1)', x: 880, y: 240 },
+        { id: 'n9', type: 'container', label: 'PostgreSQL', desc: 'one database per service — ACID, outbox (TRACE-1, SEC-2)', x: 880, y: 500 },
+        { id: 'n10', type: 'system', label: 'GitHub Actions', desc: 'per-service pipelines, scanning gates, deploy-smoke', x: 280, y: 620 },
+        { id: 'n11', type: 'system', label: 'GHCR', desc: 'container registry for scanned images', x: 880, y: 40 },
+        { id: 'n12', type: 'system', label: 'k3s cluster', desc: 'pods, probes, self-healing (AVAIL-2)', x: 1200, y: 380 }
       ],
       edges: [
         { id: 'e1', from: 'n1', to: 'n3', label: 'browses feed, posts tweets (SEC-1 bearer JWT)' },
