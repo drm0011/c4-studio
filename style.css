@@ -1,0 +1,116 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, sans-serif;
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: #f4f5f7;
+}
+
+#toolbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  background: #0b3d5c;
+  color: #fff;
+  z-index: 10;
+}
+
+.brand { font-weight: 700; margin-right: 10px; letter-spacing: 0.02em; }
+
+#toolbar button {
+  background: #14567a;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+#toolbar button:hover { background: #1a6a96; }
+#toolbar button.active { background: #e2a03f; color: #1f2937; }
+#toolbar button.danger:hover { background: #b91c1c; }
+
+#hint { margin-left: auto; font-size: 0.8rem; opacity: 0.75; }
+
+#palette {
+  position: fixed;
+  top: 48px;
+  left: 0;
+  bottom: 0;
+  width: 210px;
+  background: #fff;
+  border-right: 1px solid #dfe5ea;
+  padding: 16px 12px;
+  z-index: 10;
+  overflow-y: auto;
+}
+
+#palette h2 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b7280;
+  margin: 18px 0 8px;
+}
+
+#palette h2:first-child { margin-top: 0; }
+
+.palette-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  margin-bottom: 6px;
+  border: 1px solid #dfe5ea;
+  border-radius: 8px;
+  cursor: grab;
+  font-size: 0.85rem;
+  background: #fafbfc;
+}
+
+.palette-item:hover { border-color: #0b3d5c; }
+
+.swatch { width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0; }
+.sw-person { background: #08427b; }
+.sw-system { background: #1168bd; }
+.sw-container { background: #438dd5; }
+.sw-component { background: #85bbf0; }
+
+.shortcuts { list-style: none; font-size: 0.78rem; color: #4b5563; }
+.shortcuts li { margin-bottom: 6px; }
+
+#canvas-wrap {
+  position: absolute;
+  top: 48px;
+  left: 210px;
+  right: 0;
+  bottom: 0;
+  overflow: auto;
+  background:
+    radial-gradient(circle, #d7dde3 1px, transparent 1px) 0 0 / 24px 24px,
+    #f4f5f7;
+}
+
+#canvas { display: block; }
+
+.node { cursor: move; }
+.node.selected rect { stroke: #e2a03f; stroke-width: 3; }
+.node text { pointer-events: none; }
+
+.edge { cursor: pointer; }
+.edge .hit { stroke: transparent; stroke-width: 14; }
+.edge .line { stroke: #4b5563; stroke-width: 2; fill: none; }
+.edge.selected .line { stroke: #e2a03f; stroke-width: 3; }
+.edge text { pointer-events: none; font-size: 12px; fill: #374151; }
+
+.link-source rect { stroke: #16a34a; stroke-width: 4; }

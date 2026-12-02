@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C4 Studio — drag &amp; drop C4 diagrams</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="toolbar">
+    <span class="brand">C4 Studio</span>
+    <button id="btn-save" title="Download the diagram as JSON">Save</button>
+    <button id="btn-load" title="Load a diagram JSON file">Load</button>
+    <button id="btn-svg" title="Download the diagram as SVG">Export SVG</button>
+    <button id="btn-png" title="Download the diagram as PNG">Export PNG</button>
+    <button id="btn-link" title="Link two elements with a relationship">Link mode</button>
+    <button id="btn-delete" title="Delete the selected element (or press Delete)">Delete</button>
+    <button id="btn-clear" title="Remove everything from the canvas">Clear</button>
+    <span id="hint">drag from the palette · double-click a label to edit · select + Delete to remove</span>
+  </header>
+
+  <aside id="palette">
+    <h2>Elements</h2>
+    <div class="palette-item" draggable="true" data-type="person">
+      <div class="swatch sw-person"></div><span>Person</span>
+    </div>
+    <div class="palette-item" draggable="true" data-type="system">
+      <div class="swatch sw-system"></div><span>Software System</span>
+    </div>
+    <div class="palette-item" draggable="true" data-type="container">
+      <div class="swatch sw-container"></div><span>Container</span>
+    </div>
+    <div class="palette-item" draggable="true" data-type="component">
+      <div class="swatch sw-component"></div><span>Component</span>
+    </div>
+    <h2>Shortcuts</h2>
+    <ul class="shortcuts">
+      <li><b>Double-click</b> node/arrow → edit label</li>
+      <li><b>Delete</b> → remove selected</li>
+      <li><b>Esc</b> → cancel link mode</li>
+      <li><b>Autosaves</b> to this browser</li>
+    </ul>
+  </aside>
+
+  <main id="canvas-wrap">
+    <svg id="canvas" width="2400" height="1600"></svg>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
