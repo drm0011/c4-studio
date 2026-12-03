@@ -24,6 +24,7 @@ window.C4_SAMPLES = {
         { id: 'e3', from: 'n3', to: 'n4', label: 'register/login (SEC-1)' },
         { id: 'e4', from: 'n3', to: 'n5', label: 'post a tweet (PERF-1 p95 < 500ms)' },
         { id: 'e5', from: 'n3', to: 'n7', label: 'read feed (PERF-2 p95 < 300ms)' },
+        { id: 'e18', from: 'n3', to: 'n6', label: 'follow/unfollow (SEC-1)' },
         { id: 'e6', from: 'n4', to: 'n9', label: 'users (SEC-2: purge <= 60s)' },
         { id: 'e7', from: 'n5', to: 'n9', label: 'post + outbox in ONE transaction (ACID, TRACE-1)' },
         { id: 'e8', from: 'n6', to: 'n9', label: 'social graph (DATA-1: idempotent upserts)' },
